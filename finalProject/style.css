@@ -36,4 +36,18 @@ header h1 {
     grid-area: b;
     display: flex;
     flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.data-display{
+  position: relative;
+  text-align: center;
+  color: white;
+}
+
+
+
+img{
+    width: 600px;
 }

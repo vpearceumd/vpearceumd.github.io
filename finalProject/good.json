@@ -1,5 +1,5 @@
-{
-  "audio_features" : [ {
+[
+  {
     "danceability" : 0.749,
     "energy" : 0.839,
     "key" : 6,
@@ -1899,5 +1899,5 @@
     "analysis_url" : "https://api.spotify.com/v1/audio-analysis/3qjDXaWCalJ9ZzaHBG4j3V",
     "duration_ms" : 172520,
     "time_signature" : 4
-  } ]
-}
+  } 
+]
