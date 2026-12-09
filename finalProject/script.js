@@ -56,8 +56,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           current_rotation -= 720;
           document.querySelector(".record-image").style.transform = 'rotate(' + current_rotation + 'deg)';
           recordDanceability(data, display);
-        } else if (display === 0){
-          display = 100;
+        } else if (display = 0){
+          display = 99;
         }
     };
 
