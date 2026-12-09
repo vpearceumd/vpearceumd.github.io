@@ -1,53 +1,123 @@
 :root {
-    --primary-color: #3D3870;
+    --primary-color: #272447;
     --secondary-color: #AAFF9B;
     --title-color: #f8f9fa;
 }
 
 body {
-    background: var(--primary-color);
+    background-image: radial-gradient(var(--secondary-color),var(--primary-color));
 }
 
 .container {
-    background-image: radial-gradient(var(--secondary-color),var(--primary-color));
+    
     display: grid;
     grid-template-areas: 
-    "a"
-    "b"
-    "c"
-    "d"
-    "e";
-    grid-template-columns: 1fr;
+    "a a"
+    "b b"
+    "c c"
+    "d d";
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
 }
+
+.project-title{
+    grid-area: a;
+}
+
+.project-introduction{
+    grid-area: b;
+}
+
+.interactive{
+    grid-area: c;
+}
+
+.research-section{
+    grid-area: d;
+}
+
 
 section {
     background: var(--secondary-color);
     margin: 10px;
-    padding: 5px;
-}
-
-header h1 {
-    color: var(--title-color);
+    padding: 20px;
+    border-radius: 10px;
     text-align: center;
 }
 
-.record-display{
-    grid-area: b;
-    display: flex;
+
+
+h1, h2 {
+    color: var(--title-color);
+    text-align: center;
+    font-family: "Chelsea Market", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+h2, p {
+    color: var(--primary-color);
+}
+
+p {
+  font-family: "Cantarell", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.play-section{
+    justify-content: center;
+}
+
+.record-container{
+   display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
 }
 
-.data-display{
+.record-image{ 
+    width: 400px;
+    transition: transform 0.5s ease-in-out;
+}
+
+.record-display{
   position: relative;
   text-align: center;
-  color: white;
+  font-family: "Chelsea Market", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--primary-color);
+}
+
+.play-section{
+    display: grid;
+}
+
+.interactive{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.note{
+    font-style: italic;
+    font-size: small;
+}
+
+@media (max-width: 70rem) {
+  .container {
+    grid-template-areas: 
+  "a"
+  "b"
+  "c"
+  "d";
+  grid-template-columns: 1fr;
+  }
+
+.interactive{
+    flex-direction: column;
+}
 }
 
 
-
-img{
-    width: 600px;
-}

@@ -1,13 +1,13 @@
 import loadData from './load_data.js';
-import songCharts from './song_charts.js';
 import playTone from './play_tone.js';
+import recordDanceability from './record-danceability.js';
 
 window.onload = function() {
   var context = new AudioContext();
 }
 
 function updateDisplay(content) {
-  document.getElementById("data-display").innerHTML = content;
+  document.getElementById("record-display").innerHTML = content;
 }
 
 function showLoading() {
@@ -36,17 +36,37 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let display = 0;
 
+    let current_rotation = 0;
+
     document.getElementById("next-song").onclick = () => {
-        display = display + 1;
-        songCharts(data, display);
+        if(display < 99){
+          display ++;
+          current_rotation += 720;
+          document.querySelector(".record-image").style.transform = 'rotate(' + current_rotation + 'deg)';
+          recordDanceability(data, display);
+        } else if (display = 99){
+          display = 0;
+        }
+        
     };
 
     document.getElementById("previous-song").onclick = () => {
-        display = display - 1;
-        songCharts(data, display);
+        if(display > 0){
+          display --;
+          current_rotation -= 720;
+          document.querySelector(".record-image").style.transform = 'rotate(' + current_rotation + 'deg)';
+          recordDanceability(data, display);
+        } else if (display === 0){
+          display = 100;
+        }
     };
 
-    songCharts(data, display);
+    document.getElementById("kbd").addEventListener("change",(event)=>{
+        console.log(event.note);
+        playTone(event);
+    });
+
+    recordDanceability(data, display);
 
   } catch (error) {
     console.error("Application failed to start:", error);
@@ -54,12 +74,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 }); 
 
-    document.querySelector("play-button")?.addEventListener("click", async () => {
-	    await Tone.start();
-	    console.log("audio is ready");
 
-      playTone();
-    });
 
 
   

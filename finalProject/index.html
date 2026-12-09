@@ -5,73 +5,121 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INST630 Final Project</title>
     <link rel="stylesheet" href="style.css">
-    <script src="http://unpkg.com/tone"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,arrow_forward" />
 </head>
 <body>
     
     <div class="container">
 
-        <header>
+        <header class="project-title">
             <h1>What makes a song "danceable?"</h1>
         </header>
 
         <section class="project-introduction">
 
-            <p>this is where I will exlain the project</p>
+            <p>Whether you love, hate, or hate to love Spotify, it is the leading music streaming software of our time. I won't examine why it is so popular, or the blanant issues with the platform,
+                 but I will touch on an interesting component of it's API. There are many values associated with every song you can play on Spotify. 
+                 These include: Energy (perceptual measure of intensity and activity), tempo (estimated tempo of a track in beats per minute), 
+                 key (The key the track is in), and so on. These are all somewhat common terms used to refer to music, with set values for each. 
+                 However, Spotify includes it's own valve - the "Danceability" of each song. 
+                 They describe it as "how suitable a track is for dancing based on a combination of musical elements." 
+                 What does this really mean, and how true are these ratings? </p>
+                <p class="note">*I am using a pre-made dataset from a random Spotify user since it takes a few weeks for Spotify to return the requested data.</p> 
 
         </section>
 
-        <section class="record-display">
+        <div class="interactive">
+
+            <section class="play-section">
+
+                <h2>Here's a keyboard!</h2>
+                <p>Why read about music when you can play your own?</p>
+
+                <div class="play-display">
+                    <webaudio-keyboard id="kbd"></webaudio-keyboard>
+                </div>
+            
+            </section>
+
+            <section class="record-section">
+
+                <h2>See if you can find the highest Danceability!</h2>
+
+                    <div class="record-display" id="record-display">
+
+                        <div class="loading">Loading data...</div>
+
+                    </div>
+            
+            
+            <main class="record-container">
+
+                <button id="previous-song">
+                   <span class="material-symbols-outlined">
+                        arrow_back
+                    </span>
+                </button>
+
+                <img class="record-image" src="record.png" id="record-image">
+
+                <button id="next-song">
+                     <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+                </button>
+
+            </main>
 
             
 
-            <button id="previous-song">Back</button>
+        </section>
 
-            
-         <main class="display-container">
+        </div>
+         
 
-            <img src="record.png">
+        <section class="research-section">
 
-            <div class="data-display" id="data-display">
-                <div class="loading">Loading data...</div>
-            </div>
-
-         </main>
-
-            <button id="next-song">Next</button>
+            <h2>Why Spotify is wrong</h2>
+            <p>Like all art forms, Beauty is in the eye of the Beholder (or the ear, in this case). Music is an important part of all of our lives. 
+                It can make us happy, sad, relaxed, or even angry in some cases. 
+                In a broader sense, music gives us a way to express our individuality and/or connect with other people. 
+                Social identity is a relatively new phenomemnon. Decades ago, it didn't matter why you were who you were - you just were. 
+                However, as society has progressed and become more complicted, so have our social structures. 
+                At the core, the need to "fit in" (or not!) is natural - all humans want to feel accepted in the spaces they are in. 
+                This is highly dependent on our social interactions. 
+                So, how does music relate to this? </p>
+                <p>Music, and specifically "popular" music, helps us feel connected with each other. 
+                Whether you hear Taylor Swift in a department store or you're being Rick Rolled by a meme, you are certainly feeling the same emotions as someone else 
+                experiencing the same stimuli. By having these impactful songs in your head, you are able to find others who also feel the same as you 
+                (ie. you find a space where you feel like you belong). Music, and our connection with music, is highly emotional and personal to who we are. 
+                However, not everyone enjoys the same music. I won't go into why this is, but I can acknowledge it. 
+                And, by acknowledging it, I want to highlight why Spotify's defenition of "Danceability" makes no sense. </p>
+                <p>So, here are the facts: 
+                    <p>1. Music is personal.</p>
+                    <p>2. Music is endless.</p>
+                    <p>3. Not everyone enjoys the same music.</p>
+                    
+                  <p>  With all of these facts, and more, 
+                ranking songs by "how suitable a track is for dancing based on a combination of musical elements" is not only impossible, but alienating. 
+                What if you found out your favorite song to jam out to is ranked as only 0.4 danceable? Maybe it's not that deep, but it could make an impact.
+                 Music is supposed to connect us, so why is the largest music streaming platform telling us what we shouldn't be able to dance to?
+                All in all, play your music, dance, and connect with the people who dance with you!</p>
 
         </section>
 
-        <section class="chart-display">
 
-            <p>this is where I will compare songs with charts</p>
-
-        </section>
-
-        <section class="list-display">
-
-            <p>this is where I will list the top and bottom songs </p>
-
-        </section>
-
-        <section class="research-commentary">
-
-            <p>this is where I will explain my research</p>
-
-        </section>
-
-        <section class="play-section">
-
-            <div class="play-display">
-                <button id="play-button">Play</button>
-            </div>
-            
-
-        </section>
         
 
     </div>
     <script type="module" src="./script.js"></script>
+    <script src="http://unpkg.com/tone"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+    <script src="../webaudio-controls.js"></script>
 </body>
 </html>

@@ -1,7 +1,40 @@
-function playTone(){
+function playTone(event){
 
     const synth = new Tone.Synth().toDestination();
-    synth.triggerAttackRelease("C4", "8n");
+
+    const noteOpts = {
+        0: "C4",
+        1: "C#4", 
+        2: "D4", 
+        3: "D#4", 
+        4: "E4", 
+        5: "F4", 
+        6: "F#4", 
+        7: "G4", 
+        8: "G#4", 
+        9: "A4", 
+        10: "A#4", 
+        11: "B4", 
+        12: "C5", 
+        13: "C#5", 
+        14: "D5", 
+        15: "D#5", 
+        16: "E5", 
+        17: "F5", 
+        18: "F#5", 
+        19: "G5", 
+        20: "G#5",
+        21: "A5",
+        22: "A#5",
+        23: "B5",
+        24: "C6"
+    }
+
+if(event.note[0] == 1) {
+	synth.triggerAttackRelease(noteOpts[event.note[1]], "8n");
+}
+
+    
     
 }
 
